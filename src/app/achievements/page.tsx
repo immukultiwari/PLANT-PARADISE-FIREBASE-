@@ -1,8 +1,7 @@
 import { Header } from "@/components/layout/header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { achievementIcons } from "@/lib/utils";
 import { achievements } from "@/lib/placeholder-data";
-import { Droplet, Heart, Leaf, Star, Sun, LucideIcon } from "lucide-react";
+import { Flame, Droplet, Heart, Leaf, Star, LucideIcon } from "lucide-react";
 
 const iconMap: { [key: string]: LucideIcon } = {
   leaf: Leaf,
@@ -10,6 +9,7 @@ const iconMap: { [key: string]: LucideIcon } = {
   sun: Sun,
   star: Star,
   heart: Heart,
+  flame: Flame,
 };
 
 

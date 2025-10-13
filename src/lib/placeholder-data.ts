@@ -24,7 +24,7 @@ export type Achievement = {
   name: string
   description: string
   dateEarned: string
-  icon: 'leaf' | 'droplet' | 'sun' | 'star' | 'heart'
+  icon: 'leaf' | 'droplet' | 'sun' | 'star' | 'heart' | 'flame'
 }
 
 const findImage = (id: string) => {
@@ -36,6 +36,7 @@ const findImage = (id: string) => {
   return image;
 };
 
+export const currentStreak = 7;
 
 export const journalEntries: JournalEntry[] = [
   {
@@ -174,6 +175,13 @@ export const achievements: Achievement[] = [
         description: 'Successfully propagated your first plant.',
         dateEarned: '2023-08-01',
         icon: 'heart'
+    },
+    {
+        id: 'ach-06',
+        name: 'On Fire!',
+        description: 'Maintained a 7-day streak of app usage.',
+        dateEarned: '2023-08-08',
+        icon: 'flame'
     },
 ];
 

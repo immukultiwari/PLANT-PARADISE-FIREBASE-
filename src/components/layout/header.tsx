@@ -1,4 +1,6 @@
 import { SidebarTrigger } from "@/components/ui/sidebar"
+import { Flame } from "lucide-react";
+import { currentStreak } from "@/lib/placeholder-data";
 
 type HeaderProps = {
   title: string;
@@ -13,6 +15,10 @@ export function Header({ title }: HeaderProps) {
       <h1 className="font-headline text-2xl font-semibold text-foreground">
         {title}
       </h1>
+      <div className="ml-auto flex items-center gap-2">
+        <Flame className="size-6 text-primary" />
+        <span className="text-xl font-bold text-primary">{currentStreak}</span>
+      </div>
     </header>
   )
 }
