@@ -2,12 +2,13 @@
 
 import { FileUpload } from "@/components/file-upload"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { useFormStatus } from "react-dom"
 import { useActionState, useEffect, useRef, useState } from "react"
 import { diagnosePlantAction, type FormState } from "./actions"
 import { useToast } from "@/hooks/use-toast"
-import { HeartPulse, Loader2 } from "lucide-react"
+import { HeartPulse, Loader2, Syringe } from "lucide-react"
+import { Separator } from "@/components/ui/separator"
 
 function SubmitButton() {
   const { pending } = useFormStatus()
@@ -70,13 +71,21 @@ export default function DiagnoseClientPage() {
       {formState.data && (
         <Card className="animate-in fade-in-50">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 font-headline text-3xl">
-              <HeartPulse className="size-8 text-primary" />
-              Health Diagnosis
-            </CardTitle>
+             <div className="flex items-center gap-2 font-headline text-3xl">
+                <HeartPulse className="size-8 text-primary" />
+                Health Diagnosis
+             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
             <p className="text-muted-foreground whitespace-pre-wrap">{formState.data.diagnosis}</p>
+            <Separator />
+            <div>
+                 <h3 className="font-headline text-xl mb-2 flex items-center gap-2">
+                    <Syringe className="size-6 text-primary" />
+                    Recommended Cure
+                 </h3>
+                <p className="text-muted-foreground whitespace-pre-wrap">{formState.data.cure}</p>
+            </div>
           </CardContent>
         </Card>
       )}

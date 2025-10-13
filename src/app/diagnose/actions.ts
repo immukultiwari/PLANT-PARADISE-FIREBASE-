@@ -11,6 +11,7 @@ export type FormState = {
   message: string;
   data?: {
     diagnosis: string;
+    cure: string;
   };
 };
 
