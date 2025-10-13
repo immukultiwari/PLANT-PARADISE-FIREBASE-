@@ -1,9 +1,9 @@
 import { Header } from '@/components/layout/header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { quirkyReminders } from '@/lib/placeholder-data';
 import { Award, Bot, Heart, Image, Leaf, LucideIcon, ShoppingBag, VenetianSnares } from 'lucide-react';
 import Link from 'next/link';
-import { Bell, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
+import { ReminderToast } from '@/components/reminder-toast';
 
 const featureCards: { title: string; description: string; href: string; icon: LucideIcon }[] = [
   {
@@ -45,8 +45,6 @@ const featureCards: { title: string; description: string; href: string; icon: Lu
 ];
 
 export default function Home() {
-  const reminder = quirkyReminders[Math.floor(Math.random() * quirkyReminders.length)];
-
   return (
     <div className="flex flex-1 flex-col">
       <Header title="Dashboard" />
@@ -57,17 +55,7 @@ export default function Home() {
             <p className="text-muted-foreground">Your digital haven for plant care and growth.</p>
           </div>
 
-          <Card className="bg-secondary/50">
-            <CardHeader className="flex flex-row items-center gap-4">
-              <Bell className="size-6 text-primary" />
-              <CardTitle className="font-headline text-xl">Watering Reminder</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-lg text-muted-foreground">
-                &ldquo;{reminder}&rdquo;
-              </p>
-            </CardContent>
-          </Card>
+          <ReminderToast />
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featureCards.map((feature) => (
