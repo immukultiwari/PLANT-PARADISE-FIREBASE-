@@ -1,6 +1,6 @@
 import { Header } from '@/components/layout/header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Award, Bot, Heart, Image, Leaf, LucideIcon, ShoppingBag, VenetianSnares } from 'lucide-react';
+import { Award, Bot, Heart, Image, Leaf, LucideIcon, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { BookOpen } from 'lucide-react';
 import { ReminderToast } from '@/components/reminder-toast';
@@ -49,13 +49,12 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       <Header title="Dashboard" />
       <main className="flex-1 p-4 md:p-8">
+        <ReminderToast />
         <div className="mx-auto grid max-w-6xl gap-8">
           <div className="space-y-2">
             <h1 className="font-headline text-3xl md:text-4xl">Welcome to Plant Paradise</h1>
             <p className="text-muted-foreground">Your digital haven for plant care and growth.</p>
           </div>
-
-          <ReminderToast />
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featureCards.map((feature) => (
