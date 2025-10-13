@@ -3,13 +3,12 @@
 import { FileUpload } from "@/components/file-upload"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { useFormState, useFormStatus } from "react-dom"
+import { useFormStatus } from "react-dom"
+import { useActionState, useEffect, useRef, useState } from "react"
 import { identifyPlantAction, type FormState } from "./actions"
-import { useEffect, useRef, useState } from "react"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { AlertCircle, Loader2 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { Separator } from "@/components/ui/separator"
+import { Loader2 } from "lucide-react"
 
 function SubmitButton() {
   const { pending } = useFormStatus()
@@ -32,7 +31,7 @@ const initialState: FormState = {
 }
 
 export default function IdentifyClientPage() {
-  const [formState, formAction] = useFormState(identifyPlantAction, initialState)
+  const [formState, formAction] = useActionState(identifyPlantAction, initialState)
   const [photoDataUri, setPhotoDataUri] = useState<string | null>(null)
   const { toast } = useToast()
   const formRef = useRef<HTMLFormElement>(null)

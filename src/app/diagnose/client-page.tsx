@@ -3,9 +3,9 @@
 import { FileUpload } from "@/components/file-upload"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { useFormState, useFormStatus } from "react-dom"
+import { useFormStatus } from "react-dom"
+import { useActionState, useEffect, useRef, useState } from "react"
 import { diagnosePlantAction, type FormState } from "./actions"
-import { useEffect, useRef, useState } from "react"
 import { useToast } from "@/hooks/use-toast"
 import { HeartPulse, Loader2 } from "lucide-react"
 
@@ -30,7 +30,7 @@ const initialState: FormState = {
 }
 
 export default function DiagnoseClientPage() {
-  const [formState, formAction] = useFormState(diagnosePlantAction, initialState)
+  const [formState, formAction] = useActionState(diagnosePlantAction, initialState)
   const [photoDataUri, setPhotoDataUri] = useState<string | null>(null)
   const { toast } = useToast()
   const formRef = useRef<HTMLFormElement>(null)
