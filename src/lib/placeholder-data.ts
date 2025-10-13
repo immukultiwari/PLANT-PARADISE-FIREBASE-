@@ -27,6 +27,13 @@ export type Achievement = {
   icon: 'leaf' | 'droplet' | 'sun' | 'star' | 'heart' | 'flame'
 }
 
+export type Certificate = {
+  id: string;
+  name: string;
+  description: string;
+  dateEarned: string;
+}
+
 const findImage = (id: string) => {
   const image = PlaceHolderImages.find((img) => img.id === id);
   if (!image) {
@@ -184,6 +191,22 @@ export const achievements: Achievement[] = [
         icon: 'flame'
     },
 ];
+
+export const certificates: Certificate[] = [
+    {
+        id: 'cert-01',
+        name: 'AI Plant Identification Specialist',
+        description: 'Mastered the use of AI for identifying over 10 different plant species.',
+        dateEarned: '2023-09-01',
+    },
+    {
+        id: 'cert-02',
+        name: 'AI Plant Health Diagnostics',
+        description: 'Successfully diagnosed 20+ plant health issues using GreenAI Health Diagnosis.',
+        dateEarned: '2023-09-15',
+    },
+];
+
 
 export const quirkyReminders: string[] = [
     "Aaj mujhe paani nahi mila toh kal tu guilt se royega.",
